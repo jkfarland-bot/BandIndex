@@ -43,7 +43,7 @@ sources:
     authors:
       - "Joseph S. Farland"
     type: "software"
-    location: "https://github.com/jkfarland-bot/AlternatingQuadratic, commit 088fdf4"
+    location: "https://github.com/jkfarland-bot/AlternatingQuadratic, commit 088fdf4 (a commit before the release v1.0.0 of that repository, doi:10.5281/zenodo.24795415)"
     relationship: "builds_on"
     note: "Supplies hB, the sum S(p), sum_zmod, the fibre count sum_sq_fibre, S_eq and the oddness of hB for p = 3 (mod 4)."
     license: "Apache-2.0"

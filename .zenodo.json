@@ -9,10 +9,20 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/jkfarland-bot/AlternatingQuadratic",
+      "identifier": "10.5281/zenodo.24795415",
       "relation": "requires",
-      "scheme": "url",
+      "scheme": "doi",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.24796053",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2510.26291",
+      "relation": "references",
+      "scheme": "arxiv"
     },
     {
       "identifier": "https://github.com/jkfarland-bot/BandIndex",

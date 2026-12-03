@@ -5,7 +5,9 @@ identity, and half-range Jacobsthal sums* (preprint, Zenodo, 2026).
 
 For an odd prime `p` let `b(n) = ⌊n²/p⌋` (the band index), `K = (p-1)/2`, `m_j = #{0 < n < p : b(n) ≡ j (mod 4)}`,
 `T(p) = ∑_{n=1}^{p-1} i^{b(n)}`, `κ = ∑_{n ≤ (p-1)/4} (n/p)`, `H = ∑_{n ≤ K} (n/p)`, and `hB(p) = -(1/p) ∑_{a<p} a (a/p)`,
-the Bernoulli form of the class number from [AlternatingQuadratic](https://github.com/jkfarland-bot/AlternatingQuadratic).
+the Bernoulli form of the class number from [AlternatingQuadratic](https://github.com/jkfarland-bot/AlternatingQuadratic)
+(software [doi:10.5281/zenodo.24795415](https://doi.org/10.5281/zenodo.24795415), preprint
+[doi:10.5281/zenodo.24796053](https://doi.org/10.5281/zenodo.24796053)).
 For `D = ±1`, `H_D(p) = ∑_{x ≤ K} ((x³ + Dx)/p)` is the half-range Jacobsthal sum.
 
 ## What is formalized
