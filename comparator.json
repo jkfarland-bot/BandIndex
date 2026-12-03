@@ -1,5 +1,5 @@
 {
-  "challenge_module": "Challenge",
+  "challenge_module": "BandIndex.Challenge",
   "solution_module": "Solution",
   "theorem_names": [
     "BandIndex.reflection",

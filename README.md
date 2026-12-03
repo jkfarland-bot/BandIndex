@@ -30,7 +30,7 @@ For `D = ±1`, `H_D(p) = ∑_{x ≤ K} ((x³ + Dx)/p)` is the half-range Jacobst
 - `Hj_neg_one_modEq`, `Hj_mod_four`: `H_{-1} ≡ (p+3)/2 + (2/p) hB(p) (mod 8)`, `H_1 ≡ hB(p)` and
   `H_{-1} ≡ hB(p) + 1 (mod 4)`.
 
-`Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `BandIndex/`.
+`BandIndex/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `BandIndex/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 
