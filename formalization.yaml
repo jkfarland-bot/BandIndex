@@ -11,8 +11,9 @@ project:
     between the quarter and half sums of any character, with the transfer lemma for odd characters; H = 0 for p = 1
     (mod 4), and 2 kappa = (1 + (2/p)) H and H = (2 - (2/p)) hB(p) for p = 3 (mod 4); the collapse of b(n) modulo 4; the
     four counts m_j, hence T(p) = 2 kappa for p = 1 (mod 4) and T(p) = (2 - (2/p)) hB(p) + i for p = 3 (mod 4), p > 3;
-    2 kappa = (p-1)/2 (mod 4); and for the half-range Jacobsthal sums H_D(p) = sum_{x <= (p-1)/2} ((x^3 + Dx)/p) with
-    p = 3 (mod 4) the reduction to nonresidues, the exact formula H_{-1} = H - (p-1)/2 + 8 (nu_2 - nu_3) and the
+    2 kappa = (p-1)/2 (mod 4) for p = 1 (mod 4); and for the half-range Jacobsthal sums
+    H_D(p) = sum_{x <= (p-1)/2} ((x^3 + Dx)/p) with p = 3 (mod 4) the reduction to nonresidues, the exact formula
+    H_{-1} = H - (p-1)/2 + 8 (nu_2 - nu_3) and the
     congruences H_{-1} = (p+3)/2 + (2/p) hB (mod 8), H_1 = hB and H_{-1} = hB + 1 (mod 4).
   authors:
     - "Joseph S. Farland"
@@ -45,7 +46,7 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       AlternatingQuadratic: a Lean 4 formalization of the alternating quadratic floor sum modulo 4.
-      https://github.com/jkfarland-bot/AlternatingQuadratic, commit b982337 (release v1.0.1 of that repository;
+      https://github.com/jkfarland-bot/AlternatingQuadratic, commit b982337 (the Lean sources of its release v1.0.1;
       all versions: doi:10.5281/zenodo.24795415). Supplies hB, the sum S(p), sum_zmod, the fibre count
       sum_sq_fibre, S_eq and the oddness of hB for p = 3 (mod 4).
 
@@ -93,7 +94,11 @@ review:
     The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
     included. Section 6 of the note lists the statement that each theorem of Challenge.lean formalizes. The scripts in
     numerics/ check the statements over a finite range; they are not part of the formal verification. No external
-    referee has reviewed the note or the formalization.
+    referee has reviewed the note or the formalization. On 3 December 2026 every theorem and definition of
+    Challenge.lean was compared with the note by an independent reviewer, a separate instance of Claude Sonnet
+    (Anthropic) with no part in writing the development; its report is review/challenge_review_2026-12-03.md. It
+    approved the statements with notes; the labels and descriptions it flagged in this file and the formalization
+    paragraph of the note were corrected.
 
 alignment:
   namespace: "BandIndex"
@@ -118,7 +123,7 @@ alignment:
       lean: "BandIndex.sq_mod_four_mul"
       module: "Challenge"
       status: "proved"
-    - source: "Theorem 4.4: T in terms of the counts"
+    - source: "Introduction: T in terms of the counts"
       lean: "BandIndex.T_eq_counts"
       module: "Challenge"
       status: "proved"
