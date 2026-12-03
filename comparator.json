@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BandIndex.reflection",
+    "BandIndex.parity_sum",
+    "BandIndex.alt_sqrt_sum",
+    "BandIndex.collapse",
+    "BandIndex.sq_mod_four_mul",
+    "BandIndex.T_eq_counts",
+    "BandIndex.hsum_eq",
+    "BandIndex.transfer",
+    "BandIndex.half_eq_zero",
+    "BandIndex.two_kappa",
+    "BandIndex.half_eq_hB",
+    "BandIndex.counts_one",
+    "BandIndex.counts_three",
+    "BandIndex.counts_sum",
+    "BandIndex.level_two_one",
+    "BandIndex.level_two_three",
+    "BandIndex.T_one",
+    "BandIndex.T_three",
+    "BandIndex.two_kappa_modEq",
+    "BandIndex.Hj_one_reduction",
+    "BandIndex.Hj_neg_one_reduction",
+    "BandIndex.Hj_neg_one_exact",
+    "BandIndex.Hj_neg_one_modEq",
+    "BandIndex.Hj_mod_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

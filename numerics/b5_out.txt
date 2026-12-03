@@ -1,0 +1,24 @@
+primes 24574 max 599999
+H1 = h mod 4: True   Hm = h+1 mod 4: True
+Hm.4 (mod 8) failures: 0
+  residue mod 16 of Hm-(...): (array([0, 8]), array([12385, 12189]))
+H1 mod 8 from (p16,h8): conflicts 12269, cells 16
+H1 mod 8 from (p32,h16): conflicts 12281, cells 64
+H1 mod 8 from (p64,h32): conflicts 12219, cells 256
+Hm mod 16 from (p16,h8): conflicts 12224, cells 16
+Hm mod 16 from (p32,h16): conflicts 12328, cells 64
+Hm mod 16 from (p64,h32): conflicts 12136, cells 256
+H1 mod 8 from (Hm mod 8, p16, h8): conflicts 12269
+p=3 mod 8: H1-h mod 8 distribution (array([0, 4]), array([6177, 6123]))
+p=7 mod 8: H1-h mod 8 distribution (array([0, 4]), array([6175, 6099]))
+means: H1/sqrt p 0.0007  Hm/sqrt p 0.0029  std 0.7054 0.7005
+p=3 mod 8, H_1: primes 43..467, det = -199189757106721847771136
+p=3 mod 8, H_-1: primes 43..467, det = -95602138310981107843072
+p=7 mod 8, H_1: primes 31..439, det = -23028748837317777555456
+p=7 mod 8, H_-1: primes 31..439, det = -65790060396568494735360
+p=3 mod 8, H_1: primes 43..467, det = -199189757106721847771136
+p=3 mod 8, H_-1: primes 43..467, det = -95602138310981107843072
+p=7 mod 8, H_1: primes 31..439, det = -23028748837317777555456
+p=7 mod 8, H_-1: primes 31..439, det = -65790060396568494735360
+class number spot checks h(-23),h(-47),h(-20),h(-31): 3 5 2 3
+spectral formula verified for 12 primes, D = +-1

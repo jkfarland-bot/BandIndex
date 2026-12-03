@@ -1,0 +1,21 @@
+alternating sqrt sum: 1000 cases, failures 0
+reflection: 999 cases, failures 0
+parity sum: 999 cases, failures 0
+collapse: 1227 cases, failures 0
+contact: 1227 cases, failures 0
+counts sum: 1227 cases, failures 0
+H = 0: 609 cases, failures 0
+counts p=1(4): 609 cases, failures 0
+T p=1(4): 609 cases, failures 0
+2kappa = (p-1)/2 mod 4: 609 cases, failures 0
+2kappa = (1+(2/p))H: 618 cases, failures 0
+H = (2-(2/p))hB: 618 cases, failures 0
+counts p=3(4): 618 cases, failures 0
+T p=3(4): 618 cases, failures 0
+reduction D=1: 618 cases, failures 0
+reduction D=-1: 618 cases, failures 0
+exact mod 8 formula: 618 cases, failures 0
+mod 8 law: 618 cases, failures 0
+mod 4 laws: 618 cases, failures 0
+2 kappa = h(-4p) [classical]: 211 cases, failures 0
+hB = h(-p) [classical]: 217 cases, failures 0

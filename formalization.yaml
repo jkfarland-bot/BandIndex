@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "BandIndex: the band index modulo four and half-range Jacobsthal sums"
+  description: >-
+    For an odd prime p let b(n) = floor(n^2/p), m_j the number of n in (0, p) with b(n) = j (mod 4), T(p) the sum of
+    i^b(n) over 0 < n < p, kappa = sum_{n <= (p-1)/4} (n/p), H = sum_{n <= (p-1)/2} (n/p), and hB(p) = -(1/p) sum_{a<p}
+    a (a/p). The development proves the reflection floor((m-n)^2/m) + 2n = m + floor(n^2/m), the vanishing of the parity
+    sum and Chamberland and Dilcher's identity sum_{j<=m} (-1)^(j+1) floor(sqrt(jm)) = (m+1)/2 for odd m; the relation
+    between the quarter and half sums of any character, with the transfer lemma for odd characters; H = 0 for p = 1
+    (mod 4), and 2 kappa = (1 + (2/p)) H and H = (2 - (2/p)) hB(p) for p = 3 (mod 4); the collapse of b(n) modulo 4; the
+    four counts m_j, hence T(p) = 2 kappa for p = 1 (mod 4) and T(p) = (2 - (2/p)) hB(p) + i for p = 3 (mod 4), p > 3;
+    2 kappa = (p-1)/2 (mod 4); and for the half-range Jacobsthal sums H_D(p) = sum_{x <= (p-1)/2} ((x^3 + Dx)/p) with
+    p = 3 (mod 4) the reduction to nonresidues, the exact formula H_{-1} = H - (p-1)/2 + 8 (nu_2 - nu_3) and the
+    congruences H_{-1} = (p+3)/2 + (2/p) hB (mod 8), H_1 = hB and H_{-1} = hB + 1 (mod 4).
+  authors:
+    - "Joseph S. Farland"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joseph S. Farland"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A15", "11L10", "11R29", "68V20"]
+
+sources:
+  - title: "The band index modulo four: a level-two sum, an alternating identity, and half-range Jacobsthal sums"
+    authors:
+      - "Joseph S. Farland"
+    type: "article"
+    location: "Preprint, Zenodo, 2026"
+    relationship: "formalizes"
+    note: >-
+      The companion note. Formalized: Lemma 2.1, Corollary 2.2, Theorem 2.3, Proposition 3.2, Corollary 3.3,
+      Proposition 3.4, Lemma 4.1, Theorems 4.3 and 4.4, Corollary 4.5, the identity in Remark 4.6, Proposition 5.2,
+      Theorem 5.3 and Corollary 5.4 (Lemmas 3.1, 4.2 and 5.1 inside the development). Not formalized: Dirichlet's class
+      number formula (quoted), the half sum of a general odd character, the deduction in Remark 4.6, Proposition 5.5,
+      Theorem 5.6 (a computation), Remark 5.7 and Observation 5.8.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "AlternatingQuadratic: a Lean 4 formalization of the alternating quadratic floor sum modulo 4"
+    authors:
+      - "Joseph S. Farland"
+    type: "software"
+    location: "https://github.com/jkfarland-bot/AlternatingQuadratic, commit 088fdf4"
+    relationship: "builds_on"
+    note: "Supplies hB, the sum S(p), sum_zmod, the fibre count sum_sq_fibre, S_eq and the oddness of hB for p = 3 (mod 4)."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+status:
+  scope: >-
+    Formalized: reflection, the parity sum and the alternating square-root identity for odd m; quarter and half sums of
+    characters; the Bernoulli form of H; the collapse; the counts m_j and the level-two sum T(p); the congruence for
+    2 kappa; the reductions, the exact mod 8 formula and the congruences for half-range Jacobsthal sums. Not formalized:
+    Dirichlet's class number formula, the spectral form, the determinant certificates and the numerical observations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude.ai with code execution"
+      tool_setup: >-
+        AI-assisted: the Lean code was drafted and repaired by Claude against the note's statements and proofs,
+        compiled locally with lake, and checked with Palomar's lake comparator script.
+      cost:
+        wall_time: "about three hours"
+        spend_usd: "subscription-based"
+        hardware: "API-only plus a cloud container"
+      prompting_notes: "The model was asked to formalize the note's statements without sorry or native_decide."
+  spend_usd: "subscription-based"
+  notes: >-
+    The author chose the scope: the distribution of the band index modulo 4 and the half-range Jacobsthal sums, with
+    class numbers in their Bernoulli forms and Dirichlet's formula quoted.
+
+fidelity:
+  divergences: >-
+    Class numbers appear only as hB(p) = -(1/p) sum_{a<p} a (a/p), kappa and H. The Legendre symbol is
+    quadraticChar (ZMod p) with values in Z; characters are MulChar (ZMod p) R for a commutative ring R. Quarter and half
+    sums run over [1, floor((p-1)/4)] and [1, (p-1)/2]. T(p) is a complex number; the counts are stated as 2 m_j to
+    avoid division. The set of nonresidues below p/2 is the filter of [1, (p-1)/2] by (x/p) = -1; nu_2 and nu_3 are
+    cardinalities of filters of [1, (p-3)/2] and [2, (p-3)/2]. The alternating square-root sum uses Nat.sqrt.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Joseph S. Farland"
+  notes: >-
+    The definitions in Challenge.lean are copied verbatim from the development and compared by Comparator, bodies
+    included. Section 6 of the note lists the statement that each theorem of Challenge.lean formalizes. The scripts in
+    numerics/ check the statements over a finite range; they are not part of the formal verification. No external
+    referee has reviewed the note or the formalization.
+
+alignment:
+  namespace: "BandIndex"
+  statements:
+    - source: "Lemma 2.1"
+      lean: "BandIndex.reflection"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 2.2"
+      lean: "BandIndex.parity_sum"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 2.3"
+      lean: "BandIndex.alt_sqrt_sum"
+      module: "Challenge"
+      status: "proved"
+    - source: "Lemma 4.1"
+      lean: "BandIndex.collapse"
+      module: "Challenge"
+      status: "proved"
+    - source: "Remark 4.6: the identity for k^2 mod 4p"
+      lean: "BandIndex.sq_mod_four_mul"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.4: T in terms of the counts"
+      lean: "BandIndex.T_eq_counts"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 3.2"
+      lean: "BandIndex.hsum_eq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.3(1)"
+      lean: "BandIndex.transfer"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.3(2)"
+      lean: "BandIndex.half_eq_zero"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 3.3(3)"
+      lean: "BandIndex.two_kappa"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 3.4"
+      lean: "BandIndex.half_eq_hB"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.3, p = 1 (mod 4)"
+      lean: "BandIndex.counts_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.3, p = 3 (mod 4)"
+      lean: "BandIndex.counts_three"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4.5: the sums"
+      lean: "BandIndex.counts_sum"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.4, p = 1 (mod 4)"
+      lean: "BandIndex.level_two_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.4, p = 3 (mod 4)"
+      lean: "BandIndex.level_two_three"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.4: T, p = 1 (mod 4)"
+      lean: "BandIndex.T_one"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 4.4: T, p = 3 (mod 4)"
+      lean: "BandIndex.T_three"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 4.5: the congruence"
+      lean: "BandIndex.two_kappa_modEq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 5.2, D = 1"
+      lean: "BandIndex.Hj_one_reduction"
+      module: "Challenge"
+      status: "proved"
+    - source: "Proposition 5.2, D = -1"
+      lean: "BandIndex.Hj_neg_one_reduction"
+      module: "Challenge"
+      status: "proved"
+    - source: "Theorem 5.3"
+      lean: "BandIndex.Hj_neg_one_exact"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 5.4: modulo 8"
+      lean: "BandIndex.Hj_neg_one_modEq"
+      module: "Challenge"
+      status: "proved"
+    - source: "Corollary 5.4: modulo 4"
+      lean: "BandIndex.Hj_mod_four"
+      module: "Challenge"
+      status: "proved"

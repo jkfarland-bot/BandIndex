@@ -1,0 +1,4 @@
+[7,300000): primes 13015 | a+!=a- 0 | c!=2(a--t) 0 | H!=S-M+4c 0 | mod8 law fails 0 | c even 13015
+[300000,600000): primes 11559 | a+!=a- 0 | c!=2(a--t) 0 | H!=S-M+4c 0 | mod8 law fails 0 | c even 11559
+[600000,800000): primes 7460 | a+!=a- 0 | c!=2(a--t) 0 | H!=S-M+4c 0 | mod8 law fails 0 | c even 7460
+[800000,1000000): primes 7287 | a+!=a- 0 | c!=2(a--t) 0 | H!=S-M+4c 0 | mod8 law fails 0 | c even 7287

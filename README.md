@@ -1,0 +1,58 @@
+# BandIndex
+
+Lean 4 / Mathlib formalization accompanying J. S. Farland, *The band index modulo four: a level-two sum, an alternating
+identity, and half-range Jacobsthal sums* (preprint, Zenodo, 2026).
+
+For an odd prime `p` let `b(n) = ⌊n²/p⌋` (the band index), `K = (p-1)/2`, `m_j = #{0 < n < p : b(n) ≡ j (mod 4)}`,
+`T(p) = ∑_{n=1}^{p-1} i^{b(n)}`, `κ = ∑_{n ≤ (p-1)/4} (n/p)`, `H = ∑_{n ≤ K} (n/p)`, and `hB(p) = -(1/p) ∑_{a<p} a (a/p)`,
+the Bernoulli form of the class number from [AlternatingQuadratic](https://github.com/jkfarland-bot/AlternatingQuadratic).
+For `D = ±1`, `H_D(p) = ∑_{x ≤ K} ((x³ + Dx)/p)` is the half-range Jacobsthal sum.
+
+## What is formalized
+
+- `reflection`, `parity_sum`, `alt_sqrt_sum` (any odd `m`): `⌊(m-n)²/m⌋ + 2n = m + ⌊n²/m⌋`,
+  `∑_{n<m} (-1)^⌊n²/m⌋ = 0`, and `∑_{j=1}^{m} (-1)^{j+1} ⌊√(jm)⌋ = (m+1)/2` (Chamberland and Dilcher).
+- `hsum_eq`, `transfer`: for any character `ψ` of `ZMod p`, the half sum is `ψ(2)` times the quarter sum plus
+  `ψ(-1)ψ(2)` times the rest; for odd `ψ`, `ψ(2) · 2 S_ψ(1/4) = (ψ(2) + 1) S_ψ(1/2)`.
+- `half_eq_zero`, `two_kappa`, `half_eq_hB`: `H = 0` for `p ≡ 1 (mod 4)`; `2κ = (1 + (2/p)) H` and
+  `H = (2 - (2/p)) hB(p)` for `p ≡ 3 (mod 4)`.
+- `collapse`, `sq_mod_four_mul`: `b(n) ≡ p (n² - ⟨n²⟩) (mod 4)`, and `k² mod 4p = p (b(k) mod 4) + (k² mod p)`.
+- `counts_one`, `counts_three`, `counts_sum`: the four counts `m_j` in terms of `K`, `κ`, `H`.
+- `level_two_one`, `level_two_three`, `T_eq_counts`, `T_one`, `T_three`: `T(p) = 2κ` for `p ≡ 1 (mod 4)` and
+  `T(p) = (2 - (2/p)) hB(p) + i` for `p ≡ 3 (mod 4)`, `p > 3`.
+- `two_kappa_modEq`: `2κ ≡ (p-1)/2 (mod 4)` for `p ≡ 1 (mod 4)`.
+- `Hj_one_reduction`, `Hj_neg_one_reduction`: `H_1 = -1 - 2 ∑_{x ∈ 𝒩_{1/2}} ((x²+1)/p)` and
+  `H_{-1} = -2 ∑_{x ∈ 𝒩_{1/2}} ((x²-1)/p)`, with `𝒩_{1/2}` the nonresidues below `p/2`.
+- `Hj_neg_one_exact`: `H_{-1}(p) = H - K + 8(ν₂ - ν₃)` for `p ≡ 3 (mod 4)`, `p > 3`, with `ν₂`, `ν₃` the numbers of
+  consecutive pairs and triples of nonresidues below `p/2`.
+- `Hj_neg_one_modEq`, `Hj_mod_four`: `H_{-1} ≡ (p+3)/2 + (2/p) hB(p) (mod 8)`, `H_1 ≡ hB(p)` and
+  `H_{-1} ≡ hB(p) + 1 (mod 4)`.
+
+`Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `BandIndex/`.
+Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
+(`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
+
+Not formalized: Dirichlet's class number formula (`hB(p) = h(-p)` for `p ≡ 3 (mod 4)`, `p > 3`, and `2κ = h(-4p)` for
+`p ≡ 1 (mod 4)`), which is quoted; the half sum of a general odd character in terms of `B_{1,ξ}`; the spectral form of
+`H_D`; the determinant certificates against class number formulas; and the numerical observations. These are checked
+in [`numerics/`](numerics/).
+
+## Build
+
+```
+lake exe cache get
+lake build
+./scripts/verify-comparator.sh   # needs bubblewrap
+```
+
+Toolchain `leanprover/lean4:v4.35.0`, Mathlib `v4.35.0`.
+
+## AI assistance
+
+The Lean code and the numerical scripts were drafted and repaired by Claude (Anthropic), an AI model, and compiled with
+lake; every proof is checked by the Lean kernel and the statements by Lean's comparator. The author, Joseph S. Farland,
+chose the questions, directed the work, and is responsible for the contents.
+
+## License
+
+Apache-2.0.
