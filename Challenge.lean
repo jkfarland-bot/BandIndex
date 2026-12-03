@@ -1,7 +1,6 @@
 module
 
 public import Mathlib
-public import AlternatingQuadratic.Defs
 
 @[expose] public section
 
@@ -11,7 +10,7 @@ public import AlternatingQuadratic.Defs
 This file is the statement surface for Lean's comparator. It restates the definitions of `BandIndex/Defs.lean` and
 states each result with `sorry`; `Solution.lean` proves every statement with the same name and type, using the
 development in `BandIndex/`. `AlternatingQuadratic` supplies `hB p = -(1/p) ∑_{a<p} a (a/p)`, the Bernoulli form of the
-class number `h(-p)`.
+class number `h(-p)`; its definition is restated below.
 -/
 
 open Finset
@@ -55,6 +54,32 @@ def nu3 : ℕ :=
   ((Icc 2 ((p - 1) / 2 - 1)).filter fun x => leg p (x - 1) = -1 ∧ leg p x = -1 ∧ leg p (x + 1) = -1).card
 
 end prime
+
+end BandIndex
+
+/-!
+## Definitions of the dependency AlternatingQuadratic
+
+Restated verbatim from `AlternatingQuadratic/Defs.lean` (commit b982337), so that this file imports only Mathlib;
+Comparator checks them against AlternatingQuadratic's own definitions, bodies included. They come after the
+definitions above because those, like `BandIndex/Defs.lean`, do not see the instance `neZero_of_fact_prime`.
+-/
+
+namespace AlternatingQuadratic
+
+/-- `NeZero p` from `Fact p.Prime`, named so that every definition summing over `ZMod p` uses this one constant
+(see the Palomar template notes, rule 4). -/
+instance neZero_of_fact_prime (p : ℕ) [hp : Fact p.Prime] : NeZero p := ⟨hp.out.ne_zero⟩
+
+/-- `S(p) = ∑_{z ∈ ZMod p} χ(z) z`, i.e. `∑_{0 ≤ a < p} a (a/p)`. -/
+noncomputable def S (p : ℕ) [Fact p.Prime] : ℤ := ∑ z : ZMod p, quadraticChar (ZMod p) z * (z.val : ℤ)
+
+/-- The Bernoulli form of the class number: `hB(p) = -(1/p) ∑_{a<p} a (a/p)`. -/
+noncomputable def hB (p : ℕ) [Fact p.Prime] : ℤ := -(S p / p)
+
+end AlternatingQuadratic
+
+namespace BandIndex
 
 
 /-! ## Any odd modulus -/

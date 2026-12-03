@@ -10,7 +10,7 @@ rev = "v4.35.0"
 [[require]]
 name = "AlternatingQuadratic"
 git = "https://github.com/jkfarland-bot/AlternatingQuadratic"
-rev = "088fdf419a928a86351e5981c20ee615e7352c5b"
+rev = "b982337c4c65b3a64ab94cdff38132f095d01ab7"
 
 [[lean_lib]]
 name = "BandIndex"
