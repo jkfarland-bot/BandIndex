@@ -1,7 +1,12 @@
 # BandIndex
 
 Lean 4 / Mathlib formalization accompanying J. S. Farland, *The band index modulo four: a level-two sum, an alternating
-identity, and half-range Jacobsthal sums* (preprint, Zenodo, 2026).
+identity, and half-range Jacobsthal sums* (preprint, Zenodo, 2026,
+[doi:10.5281/zenodo.24802000](https://doi.org/10.5281/zenodo.24802000)).
+
+Software DOI (all versions): [10.5281/zenodo.24795834](https://doi.org/10.5281/zenodo.24795834); v1.0.0:
+[10.5281/zenodo.24795835](https://doi.org/10.5281/zenodo.24795835); v1.0.1:
+[10.5281/zenodo.24801915](https://doi.org/10.5281/zenodo.24801915).
 
 For an odd prime `p` let `b(n) = ⌊n²/p⌋` (the band index), `K = (p-1)/2`, `m_j = #{0 < n < p : b(n) ≡ j (mod 4)}`,
 `T(p) = ∑_{n=1}^{p-1} i^{b(n)}`, `κ = ∑_{n ≤ (p-1)/4} (n/p)`, `H = ∑_{n ≤ K} (n/p)`, and `hB(p) = -(1/p) ∑_{a<p} a (a/p)`,
