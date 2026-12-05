@@ -49,8 +49,20 @@ Lean's comparator checks the statements against the proofs, which are replayed i
 
 Not formalized: Dirichlet's class number formula (`hB(p) = h(-p)` for `p ≡ 3 (mod 4)`, `p > 3`, and `2κ = h(-4p)` for
 `p ≡ 1 (mod 4)`), which is quoted; the half sum of a general odd character in terms of `B_{1,ξ}`; the spectral form of
-`H_D`; the determinant certificates against class number formulas; and the numerical observations. These are checked
-in [`numerics/`](numerics/).
+`H_D` (Proposition 5.5); the determinant certificates against class number formulas (Theorem 5.6); and the numerical
+observations. What the scripts in [`numerics/`](numerics/) test, over finite ranges only:
+
+- Dirichlet's formula in the two forms above, for all primes `5 ≤ p < 3000`, with class numbers counted from reduced
+  forms (`bi_check.py`, exact integer arithmetic).
+- The spectral form of `H_D` for `D = ±1` at the twelve primes `p ≡ 3 (mod 4)` with `7 ≤ p ≤ 83` (`spectral.py`).
+  This is a finite floating-point test: the characters are built from complex exponentials, and the two sides agree
+  to within `10⁻⁸`.
+- The four determinants of Theorem 5.6, in exact rational arithmetic (`cert.py`).
+- The observations of Section 5: the congruences and residue classes of `H_{±1}` for all primes `p ≡ 3 (mod 4)` below
+  `6·10⁵` (`hj.c`, integer arithmetic), and the means of `H_{±1}/√p` (`ana.py`, floating point).
+
+The general half-sum formula for odd characters is not checked directly: it enters `spectral.py` only as a term of the
+spectral formula.
 
 ## Build
 

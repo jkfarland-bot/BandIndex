@@ -1,7 +1,9 @@
 # Numerical checks
 
-These scripts check the statements of the note independently of the Lean development. All quantities are computed in
-exact integer arithmetic. They are checks over a finite range, not proofs.
+These scripts check statements of the note independently of the Lean development, over finite ranges; they are not
+proofs. `bi_check.py`, `hj.c` and `pairs.c` use exact integer arithmetic and `cert.py` exact rational arithmetic.
+`spectral.py` is a finite floating-point test: it builds the characters from complex exponentials and accepts when the
+two sides of Proposition 5.5 agree to within `10⁻⁸`. The means printed by `ana.py` are computed in floating point.
 
 - `bi_check.py` (Python 3, standard library). Output: `bi_check_out.txt`.
   1. Reflection, the parity sum and `∑_{j=1}^m (-1)^{j+1} ⌊√(jm)⌋ = (m+1)/2`, all odd `m < 2000`.
@@ -16,8 +18,10 @@ exact integer arithmetic. They are checks over a finite range, not proofs.
 - `ana.py` (Python 3, numpy) reads `hj_all.txt`: the congruences, the residues modulo 16, the absence of a mod 8 law for
   `H_1`, and the means (Observation 5.8).
 - `cert.py` (Python 3, standard library): the four determinants of Theorem 5.6, class numbers from reduced forms.
-- `spectral.py` (Python 3, imports `cert.py`): Proposition 5.5 for `D = ±1` at the twelve primes `7 ≤ p ≤ 83`,
-  `p ≡ 3 (mod 4)`, with every character built explicitly; class number spot checks.
+- `spectral.py` (Python 3, numpy, imports `cert.py`): Proposition 5.5 for `D = ±1` at the twelve primes `7 ≤ p ≤ 83`,
+  `p ≡ 3 (mod 4)`, with every character built explicitly from complex exponentials; the two sides are compared in
+  floating point with tolerance `10⁻⁸`. Also class number spot checks. The half-sum formula
+  `S_ξ(1/2) = (conj ξ(2) - 2) B_{1,ξ}` enters only as a term of the right-hand side; it is not checked on its own.
 - `pairs.c` (C): the identities in the proof of Theorem 5.3 for all primes `p ≡ 3 (mod 4)` in `[7, 10^6)`
   (`./pairs 7 300000`, and so on in ranges).
 
