@@ -17,23 +17,31 @@ For `D = ±1`, `H_D(p) = ∑_{x ≤ K} ((x³ + Dx)/p)` is the half-range Jacobst
 
 ## What is formalized
 
-- `reflection`, `parity_sum`, `alt_sqrt_sum` (any odd `m`): `⌊(m-n)²/m⌋ + 2n = m + ⌊n²/m⌋`,
-  `∑_{n<m} (-1)^⌊n²/m⌋ = 0`, and `∑_{j=1}^{m} (-1)^{j+1} ⌊√(jm)⌋ = (m+1)/2` (Chamberland and Dilcher).
-- `hsum_eq`, `transfer`: for any character `ψ` of `ZMod p`, the half sum is `ψ(2)` times the quarter sum plus
-  `ψ(-1)ψ(2)` times the rest; for odd `ψ`, `ψ(2) · 2 S_ψ(1/4) = (ψ(2) + 1) S_ψ(1/2)`.
-- `half_eq_zero`, `two_kappa`, `half_eq_hB`: `H = 0` for `p ≡ 1 (mod 4)`; `2κ = (1 + (2/p)) H` and
-  `H = (2 - (2/p)) hB(p)` for `p ≡ 3 (mod 4)`.
-- `collapse`, `sq_mod_four_mul`: `b(n) ≡ p (n² - ⟨n²⟩) (mod 4)`, and `k² mod 4p = p (b(k) mod 4) + (k² mod p)`.
-- `counts_one`, `counts_three`, `counts_sum`: the four counts `m_j` in terms of `K`, `κ`, `H`.
-- `level_two_one`, `level_two_three`, `T_eq_counts`, `T_one`, `T_three`: `T(p) = 2κ` for `p ≡ 1 (mod 4)` and
+- `reflection`: `⌊(m-n)²/m⌋ + 2n = m + ⌊n²/m⌋` for `m > 0` and `0 ≤ n ≤ m`.
+- `parity_sum`, `alt_sqrt_sum`: for every odd `m`, `∑_{0<n<m} (-1)^⌊n²/m⌋ = 0` and
+  `∑_{j=1}^{m} (-1)^{j+1} ⌊√(jm)⌋ = (m+1)/2` (Chamberland and Dilcher).
+
+For an odd prime `p`, with `K = (p-1)/2`, `b(n) = ⌊n²/p⌋` and `⟨x⟩` the least nonnegative residue of `x` modulo `p`:
+
+- `hsum_eq`, `transfer`: for any character `ψ` of `ZMod p` (with values in any commutative ring), the half sum is
+  `ψ(2)` times the quarter sum plus `ψ(-1)ψ(2)` times the rest; for odd `ψ`, `ψ(2) · 2 S_ψ(1/4) = (ψ(2) + 1) S_ψ(1/2)`.
+- `half_eq_zero`, `two_kappa`, `half_eq_hB`: `H = 0` for `p ≡ 1 (mod 4)`; `2κ = (1 + (2/p)) H` for `p ≡ 3 (mod 4)`; and
+  `H = (2 - (2/p)) hB(p)` for `p ≡ 3 (mod 4)`, `p > 3`.
+- `collapse`, `sq_mod_four_mul`: for every odd `p` (not only primes) and every `n`, `b(n) ≡ p (n² - ⟨n²⟩) (mod 4)`; and
+  for every `p > 0`, `k² mod 4p = p (b(k) mod 4) + (k² mod p)`.
+- `counts_one`, `counts_three`, `counts_sum`, with `m_j` the number of `0 < n < p` with `b(n) ≡ j (mod 4)`:
+  `m_0 + m_2 = m_1 + m_3 = K`; for `p ≡ 1 (mod 4)`, `2m_0 = K + 2κ`, `2m_2 = K - 2κ`, `2m_1 = 2m_3 = K`; for
+  `p ≡ 3 (mod 4)`, `2m_0 = K + H`, `2m_2 = K - H`, `2m_1 = K + 1`, `2m_3 = K - 1`.
+- `T_eq_counts`: `T(p) = (m_0 - m_2) + i (m_1 - m_3)` for every `p`.
+- `level_two_one`, `level_two_three`, `T_one`, `T_three`: `T(p) = 2κ` for `p ≡ 1 (mod 4)` and
   `T(p) = (2 - (2/p)) hB(p) + i` for `p ≡ 3 (mod 4)`, `p > 3`.
 - `two_kappa_modEq`: `2κ ≡ (p-1)/2 (mod 4)` for `p ≡ 1 (mod 4)`.
-- `Hj_one_reduction`, `Hj_neg_one_reduction`: `H_1 = -1 - 2 ∑_{x ∈ 𝒩_{1/2}} ((x²+1)/p)` and
-  `H_{-1} = -2 ∑_{x ∈ 𝒩_{1/2}} ((x²-1)/p)`, with `𝒩_{1/2}` the nonresidues below `p/2`.
+- `Hj_one_reduction`, `Hj_neg_one_reduction`: `H_1 = -1 - 2 ∑_{x ∈ 𝒩_{1/2}} ((x²+1)/p)` for every odd prime `p`, and
+  `H_{-1} = -2 ∑_{x ∈ 𝒩_{1/2}} ((x²-1)/p)` for `p ≡ 3 (mod 4)`, with `𝒩_{1/2}` the nonresidues below `p/2`.
 - `Hj_neg_one_exact`: `H_{-1}(p) = H - K + 8(ν₂ - ν₃)` for `p ≡ 3 (mod 4)`, `p > 3`, with `ν₂`, `ν₃` the numbers of
   consecutive pairs and triples of nonresidues below `p/2`.
-- `Hj_neg_one_modEq`, `Hj_mod_four`: `H_{-1} ≡ (p+3)/2 + (2/p) hB(p) (mod 8)`, `H_1 ≡ hB(p)` and
-  `H_{-1} ≡ hB(p) + 1 (mod 4)`.
+- `Hj_neg_one_modEq`, `Hj_mod_four`: for `p ≡ 3 (mod 4)`, `p > 3`, `H_{-1} ≡ (p+3)/2 + (2/p) hB(p) (mod 8)`,
+  `H_1 ≡ hB(p) (mod 4)` and `H_{-1} ≡ hB(p) + 1 (mod 4)`.
 
 `BandIndex/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `BandIndex/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
