@@ -43,7 +43,7 @@ For an odd prime `p`, with `K = (p-1)/2`, `b(n) = ⌊n²/p⌋` and `⟨x⟩` the
 - `Hj_neg_one_modEq`, `Hj_mod_four`: for `p ≡ 3 (mod 4)`, `p > 3`, `H_{-1} ≡ (p+3)/2 + (2/p) hB(p) (mod 8)`,
   `H_1 ≡ hB(p) (mod 4)` and `H_{-1} ≡ hB(p) + 1 (mod 4)`.
 
-`BandIndex/Challenge.lean` restates the definitions and the statements; `Solution.lean` imports the proofs in `BandIndex/`.
+`BandIndex/Challenge.lean` restates the definitions and the statements; `BandIndex/Solution.lean` imports the proofs in `BandIndex/`.
 Lean's comparator checks the statements against the proofs, which are replayed in the Lean, nanoda and con-ron kernels
 (`scripts/verify-comparator.sh`). No `sorry`, no `native_decide`; standard axioms only.
 

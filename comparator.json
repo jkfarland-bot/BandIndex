@@ -1,6 +1,6 @@
 {
   "challenge_module": "BandIndex.Challenge",
-  "solution_module": "Solution",
+  "solution_module": "BandIndex.Solution",
   "theorem_names": [
     "BandIndex.reflection",
     "BandIndex.parity_sum",

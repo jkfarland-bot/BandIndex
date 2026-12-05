@@ -21,4 +21,4 @@ roots = ["BandIndex.Challenge"]
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution"]
+roots = ["BandIndex.Solution"]

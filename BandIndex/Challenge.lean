@@ -8,7 +8,7 @@ public import Mathlib
 # The level-two band sum and half-range Jacobsthal sums (statements)
 
 This file is the statement surface for Lean's comparator. It restates the definitions of `BandIndex/Defs.lean` and
-states each result with `sorry`; `Solution.lean` proves every statement with the same name and type, using the
+states each result with `sorry`; `BandIndex/Solution.lean` proves every statement with the same name and type, using the
 development in `BandIndex/`. `AlternatingQuadratic` supplies `hB p = -(1/p) ∑_{a<p} a (a/p)`, the Bernoulli form of the
 class number `h(-p)`; its definition is restated below.
 -/
