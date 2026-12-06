@@ -61,8 +61,9 @@ end BandIndex
 ## Definitions of the dependency AlternatingQuadratic
 
 Restated verbatim from `AlternatingQuadratic/Defs.lean` (commit b982337), so that this file imports only Mathlib;
-Comparator checks them against AlternatingQuadratic's own definitions, bodies included. They come after the
-definitions above because those, like `BandIndex/Defs.lean`, do not see the instance `neZero_of_fact_prime`.
+Comparator compares them with AlternatingQuadratic's own definitions through the theorems listed in comparator.json
+whose statements use them. They come after the definitions above because those, like `BandIndex/Defs.lean`, do not see
+the instance `neZero_of_fact_prime`.
 -/
 
 namespace AlternatingQuadratic
